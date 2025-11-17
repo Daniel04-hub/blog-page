@@ -1,0 +1,60 @@
+# Commands executed during setup, fixes, and verification
+
+# Check Node version
+npm --version
+
+# Attempt to install Node dependencies (initial attempt)
+npm install
+
+# Clean corrupted node_modules due to WSL/UNC path issues
+rm -rf node_modules
+
+# Re-attempt Node dependencies install (user-cancelled)
+npm install
+
+# Install Node dependencies (suppress audit/fund), failed due to UNC path resolution
+npm install --no-audit --no-fund
+
+# Start Laravel dev server with file sessions (first attempt)
+PHP_CLI_SERVER_WORKERS=4 SESSION_DRIVER=file php artisan serve --host=127.0.0.1 --port=8000
+
+# Identify process using port 8000
+lsof -i :8000 || ss -lntp | grep 8000 || true
+
+# Kill the process bound to 127.0.0.1:8000
+kill 73404 || true
+
+# Start Laravel dev server again without reload, file sessions
+PHP_CLI_SERVER_WORKERS=4 SESSION_DRIVER=file php artisan serve --host=127.0.0.1 --port=8000 --no-reload
+
+# Smoke-test homepage
+curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8000/
+
+# Run full test suite (earlier baseline)
+php artisan test
+
+# Run Feature tests after phpunit.xml change (force pgsql)
+php artisan test --testsuite=Feature --stop-on-failure
+
+# Seed using explicit class (failed due to class name path)
+php artisan db:seed --class=Database\\Seeders\\DatabaseSeeder
+
+# Seed using default DatabaseSeeder (first run hit duplicate user, then fixed and re-ran)
+php artisan db:seed
+
+# Run tests again after relationship enhancements
+php artisan test --stop-on-failure
+
+# Tinker one-off queries: (first parse attempt)
+php artisan tinker --execute='App\\Models\\User::count()'
+
+# Tinker DB count fallbacks
+php artisan tinker --execute='app("db")->table("users")->count();'
+php artisan tinker --execute='dump(app("db")->table("users")->count());'
+php artisan tinker --execute='dump(app("db")->table("posts")->count());'
+php artisan tinker --execute='dump(app("db")->table("comments")->count());'
+
+# Tinker Eloquent relationship checks
+php artisan tinker --execute='dump((app()->make("App\\Models\\User")->newQuery()->first())->posts()->count());'
+php artisan tinker --execute='dump((app()->make("App\\Models\\User")->newQuery()->first())->commentedPosts()->count());'
+php artisan tinker --execute='(function(){ $p=app()->make("App\\Models\\Post")->newQuery()->with("author")->first(); dump(["post_id"=>$p->id, "author"=>$p->author->name, "commenters"=>$p->commenters()->count()]); })();'

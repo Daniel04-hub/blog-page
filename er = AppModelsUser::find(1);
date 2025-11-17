@@ -1,0 +1,29 @@
+[90m= [39m[34;4mIlluminate\Database\Eloquent\Collection[39;24m {#6973
+    [34mall[39m: [
+      [34;4mApp\Models\Post[39;24m {#6983
+        [34mid[39m: [35m1[39m,
+        [34muser_id[39m: [35m1[39m,
+        [34mtitle[39m: "[32mOccaecati tempore iusto quisquam non.[39m",
+        [34mcontent[39m: "[32mIpsam beatae itaque qui laborum. Excepturi rerum consequatur doloremque magni dolor. Dolore debitis eos unde qui atque ea. Omnis occaecati sed quae vero ut ut dignissimos. Vel et sed deserunt sit aut.[39m",
+        [34mcreated_at[39m: "[32m2025-11-12 09:45:46[39m",
+        [34mupdated_at[39m: "[32m2025-11-12 09:45:46[39m",
+      },
+      [34;4mApp\Models\Post[39;24m {#6979
+        [34mid[39m: [35m2[39m,
+        [34muser_id[39m: [35m1[39m,
+        [34mtitle[39m: "[32mInventore voluptate vero ex at dolor autem.[39m",
+        [34mcontent[39m: "[32mAsperiores ad sequi ea illo. Dolores aperiam et debitis. Quibusdam ea provident et et. Repudiandae cum provident a et possimus.[39m",
+        [34mcreated_at[39m: "[32m2025-11-12 09:45:46[39m",
+        [34mupdated_at[39m: "[32m2025-11-12 09:45:46[39m",
+      },
+      [34;4mApp\Models\Post[39;24m {#6974
+        [34mid[39m: [35m3[39m,
+        [34muser_id[39m: [35m1[39m,
+        [34mtitle[39m: "[32mEt voluptatem ut alias omnis.[39m",
+        [34mcontent[39m: "[32mEum cum ducimus minima. Itaque quidem vel ipsum et dolorem dolorem. Cum totam natus totam nam. Est illo est non molestiae.[39m",
+        [34mcreated_at[39m: "[32m2025-11-12 09:45:46[39m",
+        [34mupdated_at[39m: "[32m2025-11-12 09:45:46[39m",
+      },
+    ],
+  }
+
